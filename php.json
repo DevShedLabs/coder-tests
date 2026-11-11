@@ -1,0 +1,37 @@
+{
+  "name": "php",
+  "description": "PHP command-line interpreter",
+  "args": {
+    "name": "file",
+    "template": "filepaths",
+    "isOptional": true
+  },
+  "options": [
+    { "name": "-a", "description": "Run interactively" },
+    { "name": "-c", "description": "Look for php.ini in this directory", "args": { "name": "path", "template": "folders" } },
+    { "name": "-n", "description": "No php.ini file" },
+    { "name": "-d", "description": "Define INI entry", "args": { "name": "foo[=bar]" }, "isRepeatable": true },
+    { "name": "-e", "description": "Generate extended information for a debugger or profiler" },
+    { "name": "-f", "description": "Parse and execute the specified file", "args": { "name": "file", "template": "filepaths" } },
+    { "name": "-i", "description": "Display PHP information" },
+    { "name": "-l", "description": "Syntax check only" },
+    { "name": "-m", "description": "Show compiled-in modules" },
+    { "name": "-r", "description": "Run PHP code without using script tags", "args": { "name": "code" } },
+    { "name": "-B", "description": "Run code before processing input", "args": { "name": "begin_code" } },
+    { "name": "-R", "description": "Run code for every input line", "args": { "name": "code" } },
+    { "name": "-F", "description": "Parse and execute a file for every input line", "args": { "name": "file", "template": "filepaths" } },
+    { "name": "-E", "description": "Run code after processing input", "args": { "name": "end_code" } },
+    { "name": "-H", "description": "Hide script name and parameters from external tools" },
+    { "name": "-S", "description": "Start built-in web server", "args": { "name": "address:port" } },
+    { "name": "-t", "description": "Specify the document root for the built-in web server", "args": { "name": "docroot", "template": "folders" } },
+    { "name": "-s", "description": "Display source with syntax highlighted" },
+    { "name": "-w", "description": "Display source without comments and whitespace" },
+    { "name": "-z", "description": "Load Zend extension", "args": { "name": "file", "template": "filepaths" }, "isRepeatable": true },
+    { "name": "--ini", "description": "Show configuration file names" },
+    { "name": "--rf", "description": "Show information about a function", "args": { "name": "function" } },
+    { "name": "--rc", "description": "Show information about a class", "args": { "name": "class" } },
+    { "name": "--re", "description": "Show information about an extension", "args": { "name": "extension" } },
+    { "name": "--rz", "description": "Show information about a Zend extension", "args": { "name": "zend_extension" } },
+    { "name": "--ri", "description": "Show configuration information about an extension", "args": { "name": "extension" } }
+  ]
+}
