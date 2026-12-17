@@ -8,6 +8,9 @@
  *
  * This example inverts the tree, showing both the original and the inverted version in a visual representation.
  *
+ *
+ *
+ * Testing merges
  */
 
 declare(strict_types=1);
@@ -514,8 +517,13 @@ $invertedDiagram = renderTree( $root, 'inverted', 'Inverted tree' );
 				<?= $invertedDiagram ?>
 			</section>
 		</div>
-		<p>Arrays are read level by level, left to right. Use <code>null</code> for missing children; missing parents do not consume child slots.</p>
-		<p class="checks">✓ Structure checks passed: mirrored paths, empty input, and original restored after two inversions.</p>
+		<p>
+			Arrays are read level by level, left to right. Use <code>null</code> for missing children; missing parents do not
+			consume child slots.
+		</p>
+		<p class="checks">
+			✓ Structure checks passed: mirrored paths, empty input, and original restored after two inversions.
+		</p>
 	</main>
 </body>
 
