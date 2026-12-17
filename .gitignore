@@ -3,3 +3,4 @@ swift/.build/
 board.json
 test
 __pycache__
+erlang/*.beam

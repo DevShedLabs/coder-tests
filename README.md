@@ -56,8 +56,8 @@ matching, streams, optionals, assertions, and `CompletableFuture`:
 
 ```sh
 cd java
-javac --enable-preview --release 21 Test.java
-java --enable-preview -ea Test
+javac --enable-preview --release 27 Test.java
+java --enable-preview Test
 ```
 
 ## C — `c/test.c`
