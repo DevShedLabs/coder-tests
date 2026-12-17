@@ -4,3 +4,5 @@ board.json
 test
 __pycache__
 erlang/*.beam
+java/*.class
+assembly/*.o
