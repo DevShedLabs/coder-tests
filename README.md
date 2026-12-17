@@ -16,7 +16,10 @@ across real-world constructs.
 | Language   | File / project        | Run tests                | Requirements                         |
 | ---------- | --------------------- | ------------------------ | ------------------------------------ |
 | C          | `c/test.c`             | compile, then run        | C compiler (C17)                     |
-| Ruby       | `ruby/test.rb`         | `ruby test.rb`           | Ruby ≥ 3.4                           |
+| Erlang     | `erlang/test.erl`      | `erlc`, then `erl`       | Erlang/OTP                            |
+| Java       | `java/Test.java`        | `javac`, then `java`     | JDK 21+                              |
+| Assembly   | `assembly/test.s`       | assemble, link, then run | macOS x86-64 assembler and linker   |
+| Ruby       | `ruby/test.rb`         | `ruby test.rb`           | Ruby ≥ 3.4                           |replace_all":false}નonsense? 恒一.concurrent? Wait I accidentally malformed JSON? It appears tool call not submitted? We need proper. վերաբերյ.}]}оурых, 
 | C++        | `cpp/test.cpp`         | compile, then run        | C++ compiler (C++20)                 |
 | Go         | `go/test.go`          | `go run test.go`         | Go toolchain                         |
 | HTML/CSS/JS| `html/test.html`      | open in a browser        | none (static file)                   |
