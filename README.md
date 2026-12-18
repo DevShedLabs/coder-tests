@@ -178,9 +178,24 @@ pattern matching, guards, higher-order functions, `Either`, and `IO`:
 
 ```sh
 cd haskell
+runghc test.hs
+```
+
+To build a native executable instead, use a current Xcode Command Line Tools
+installation whose linker supports the installed macOS SDK:
+
+```sh
+cd haskell
 ghc -Wall -Wextra test.hs -o test
 ./test
 ```
+
+If linking fails with `tapi error: malformed file` or `unknown architecture`
+for `arm64e.x1`, GHC has compiled the source successfully but the installed
+linker is older than the macOS SDK. Update Xcode/Command Line Tools, then
+verify the active toolchain with `xcode-select -p` and `xcrun --find ld`.
+`runghc test.hs` avoids native linking and is a valid way to run this fixture
+while the Apple toolchain is being updated.
 
 ## HTML / CSS / JS — `html/test.html`
 

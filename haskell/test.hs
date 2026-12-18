@@ -11,9 +11,9 @@ data Role = Admin | Editor | Viewer
   deriving (Eq, Ord, Show)
 
 data User = User
-  { userId :: Int
-  , userName :: String
-  , userRole :: Role
+  { userId :: Int,
+    userName :: String,
+    userRole :: Role
   }
   deriving (Eq, Show, Generic)
 
@@ -42,9 +42,9 @@ privileged user = userRole user `elem` [Admin, Editor]
 main :: IO ()
 main = do
   let users =
-        [ User 1 "Alice" Admin
-        , User 2 "Bob" Editor
-        , User 3 "Carol" Viewer
+        [ User 1 "Alice" Admin,
+          User 2 "Bob" Editor,
+          User 3 "Carol" Viewer
         ]
       sortedUsers = sortOn userName users
       names = map userName sortedUsers
