@@ -15,6 +15,7 @@ auto-completion, diagnostics, go-to-definition, and find-references.
 | C++ | `cpp/test.cpp` | compile, then run | C++ compiler (C++20) |
 | Erlang | `erlang/test.erl` | compile, then run | Erlang/OTP |
 | Dart | `dart/test.dart` | `dart run test.dart` | Dart SDK |
+| Flutter | `flutter/` (Flutter app) | `flutter test` | Flutter SDK |
 | Go | `go/test.go` | `go run test.go` | Go toolchain |
 | Lua | `lua/test.lua` | `lua test.lua` | Lua 5.4+ |
 | POSIX Shell | `shell/test.sh` | `sh test.sh` | POSIX shell |
@@ -65,6 +66,19 @@ cd shell
 sh test.sh
 bash test.bash
 zsh test.zsh
+```
+
+## Flutter — `flutter/` (Flutter app)
+
+A small Flutter application covering widgets, Material 3 theming, stateful
+widgets, text input, callbacks, list building, lifecycle cleanup, and a widget
+test:
+
+```sh
+cd flutter
+flutter pub get
+flutter test
+flutter run
 ```
 
 ## Lua — `lua/test.lua`
