@@ -5,10 +5,10 @@ set -Eeuo pipefail
 readonly PROJECT="Coder"
 declare -a languages=("Go" "Rust" "Lua" "Dart")
 declare -A extensions=(
-    [Go]=".go"
-    [Rust]=".rs"
-    [Lua]=".lua"
-    [Dart]=".dart"
+    ["Go"]=".go"
+    ["Rust"]=".rs"
+    ["Lua"]=".lua"
+    ["Dart"]=".dart"
 )
 
 summary() {
@@ -23,5 +23,5 @@ trap cleanup EXIT
 
 mapfile -t sorted_languages < <(printf '%s\n' "${languages[@]}" | sort)
 [[ "${sorted_languages[0]}" == "Dart" ]]
-[[ "${extensions[Lua]}" == ".lua" ]]
+[[ "${extensions["Lua"]}" == ".lua" ]]
 summary languages
