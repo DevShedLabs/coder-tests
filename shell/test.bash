@@ -20,7 +20,7 @@ summary() {
 }
 
 cleanup() {
-    printf 'cleanup: %s\n' "${BASH_COMMAND:-done}" >&2
+    printf 'cleanup: done (exit %d)\n' "$?" >&2
 }
 trap cleanup EXIT
 
