@@ -23,6 +23,8 @@ auto-completion, diagnostics, go-to-definition, and find-references.
 | Zsh | `shell/test.zsh` | `zsh test.zsh` | Zsh 5+ |
 | HTML/CSS/JS | `html/test.html` | open in a browser | none (static file) |
 | Java | `java/Test.java` | compile, then run | JDK 21+ |
+| Kotlin | `kotlin/test.kt`, `kotlin/test.kts` | compile/run, then script | Kotlin compiler |
+| Elixir | `elixir/test.ex`, `elixir/test.exs` | `mix test` / run script | Elixir/Erlang/OTP |
 | PHP | `php/test.php` | `php test.php` | PHP ≥ 8.1 |
 | Python | `python/test.py` | `python -m unittest -v` | Python ≥ 3.10 |
 | Ruby | `ruby/test.rb` | `ruby test.rb` | Ruby ≥ 3.4 |
@@ -99,6 +101,29 @@ pattern-matching switch expressions, and asynchronous futures:
 ```sh
 cd dart
 dart run test.dart
+```
+
+## Kotlin — `kotlin/test.kt`, `kotlin/test.kts`
+
+The Kotlin files cover data classes, enums, sealed interfaces, generics,
+extension functions, lambdas, collection operations, ranges, and null safety:
+
+```sh
+cd kotlin
+kotlinc test.kt -include-runtime -d test.jar
+java -jar test.jar
+kotlinc -script test.kts
+```
+
+## Elixir — `elixir/test.ex`, `elixir/test.exs`
+
+The Elixir files cover modules, structs, typespecs, guards, pattern matching,
+processes, message passing, tagged tuples, and ExUnit tests:
+
+```sh
+cd elixir
+elixir test.ex
+elixir test.exs
 ```
 
 ## Java — `java/Test.java`
