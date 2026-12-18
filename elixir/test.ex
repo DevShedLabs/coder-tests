@@ -1,5 +1,5 @@
 defmodule LanguageTests do
-  @moduledoc """Elixir language test for pattern matching and concurrency."""
+  @moduledoc "Elixir language test for pattern matching and concurrency."
 
   defmodule User do
     @enforce_keys [:id, :name, :role]
