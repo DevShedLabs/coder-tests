@@ -14,10 +14,14 @@ final class Missing<T> extends Lookup<T> {
 }
 
 extension StringLabels on String {
-  String get titleCase => isEmpty ? this : '${this[0].toUpperCase()}${substring(1)}';
+  String get titleCase =>
+      isEmpty ? this : '${this[0].toUpperCase()}${substring(1)}';
 }
 
-Future<Lookup<String>> findUser(List<({int id, String name})> users, int id) async {
+Future<Lookup<String>> findUser(
+  List<({int id, String name})> users,
+  int id,
+) async {
   for (final user in users) {
     if (user.id == id) return Found(user.name);
   }
@@ -25,9 +29,9 @@ Future<Lookup<String>> findUser(List<({int id, String name})> users, int id) asy
 }
 
 String describe(Lookup<String> result) => switch (result) {
-      Found(value: final value) => 'Found: ${value.titleCase}',
-      Missing(message: final message) => 'Missing: $message',
-    };
+  Found(value: final value) => 'Found: ${value.titleCase}',
+  Missing(message: final message) => 'Missing: $message',
+};
 
 Future<void> main() async {
   final users = <({int id, String name})>[
@@ -35,10 +39,7 @@ Future<void> main() async {
     (id: 2, name: 'bob'),
     (id: 3, name: 'carol'),
   ];
-  final results = await Future.wait([
-    findUser(users, 1),
-    findUser(users, 99),
-  ]);
+  final results = await Future.wait([findUser(users, 1), findUser(users, 99)]);
 
   assert(describe(results[0]) == 'Found: Alice');
   assert(describe(results[1]) == 'Missing: user not found');
