@@ -9,3 +9,4 @@ assembly/*.o
 test.ignore
 *.dart_tool
 *build
+astro/mad-mars/
