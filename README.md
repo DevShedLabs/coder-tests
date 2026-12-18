@@ -17,6 +17,7 @@ auto-completion, diagnostics, go-to-definition, and find-references.
 | Dart | `dart/test.dart` | `dart run test.dart` | Dart SDK |
 | Flutter | `flutter/` (Flutter app) | `flutter test` | Flutter SDK |
 | Go | `go/test.go` | `go run test.go` | Go toolchain |
+| Haskell | `haskell/test.hs` | compile, then run | GHC / Haskell toolchain |
 | Lua | `lua/test.lua` | `lua test.lua` | Lua 5.4+ |
 | POSIX Shell | `shell/test.sh` | `sh test.sh` | POSIX shell |
 | Bash | `shell/test.bash` | `bash test.bash` | Bash 4+ |
@@ -168,6 +169,17 @@ channels, `select`, and an HTTP server.
 ```sh
 cd go
 go run test.go
+```
+
+## Haskell — `haskell/test.hs`
+
+A runnable Haskell program covering algebraic data types, typeclasses, records,
+pattern matching, guards, higher-order functions, `Either`, and `IO`:
+
+```sh
+cd haskell
+ghc -Wall -Wextra test.hs -o test
+./test
 ```
 
 ## HTML / CSS / JS — `html/test.html`
