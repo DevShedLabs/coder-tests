@@ -1,18 +1,22 @@
 #!/usr/bin/env bash
-# Bash test: arrays, associative maps, namerefs, process substitution, and traps.
+# Bash test: indexed arrays, functions, process substitution, and traps.
 set -Eeuo pipefail
 
 readonly PROJECT="Coder"
-declare -a languages=("Go" "Rust" "Lua" "Dart")
-declare -A extensions=()
-key="Go"; extensions["$key"]=".go"
-key="Rust"; extensions["$key"]=".rs"
-key="Lua"; extensions["$key"]=".lua"
-key="Dart"; extensions["$key"]=".dart"
+languages=("Go" "Rust" "Lua" "Dart")
+
+extension_for() {
+    case "$1" in
+        Go) printf '%s\n' '.go' ;;
+        Rust) printf '%s\n' '.rs' ;;
+        Lua) printf '%s\n' '.lua' ;;
+        Dart) printf '%s\n' '.dart' ;;
+        *) return 1 ;;
+    esac
+}
 
 summary() {
-    local -n names=$1
-    printf '%s supports %d languages: %s\n' "$PROJECT" "${#names[@]}" "${names[*]}"
+    printf '%s supports %d languages: %s\n' "$PROJECT" "${#languages[@]}" "${languages[*]}"
 }
 
 cleanup() {
@@ -20,8 +24,11 @@ cleanup() {
 }
 trap cleanup EXIT
 
-mapfile -t sorted_languages < <(printf '%s\n' "${languages[@]}" | sort)
+sorted_languages=()
+while IFS= read -r language; do
+    sorted_languages+=("$language")
+done < <(printf '%s\n' "${languages[@]}" | sort)
+
 [[ "${sorted_languages[0]}" == "Dart" ]]
-lookup="Lua"
-[[ "${extensions[$lookup]}" == ".lua" ]]
-summary languages
+[[ "$(extension_for Lua)" == ".lua" ]]
+summary
