@@ -174,28 +174,32 @@ go run test.go
 ## Haskell — `haskell/test.hs`
 
 A runnable Haskell program covering algebraic data types, typeclasses, records,
-pattern matching, guards, higher-order functions, `Either`, and `IO`:
+pattern matching, guards, higher-order functions, `Either`, and `IO`.
+
+Use `runghc` for this fixture. It runs the program without linking a native
+executable, so it avoids incompatibilities between older GHC installations
+and newer macOS SDK `.tbd` files:
 
 ```sh
 cd haskell
-runghc test.hs
+runghc -Wall -Wextra test.hs
 ```
 
-To build a native executable instead, use a current Xcode Command Line Tools
-installation whose linker supports the installed macOS SDK:
+To check compilation without linking:
 
 ```sh
-cd haskell
-ghc -Wall -Wextra test.hs -o test
-./test
+ghc -fno-code -Wall -Wextra test.hs
 ```
 
-If linking fails with `tapi error: malformed file` or `unknown architecture`
-for `arm64e.x1`, GHC has compiled the source successfully but the installed
-linker is older than the macOS SDK. Update Xcode/Command Line Tools, then
-verify the active toolchain with `xcode-select -p` and `xcrun --find ld`.
-`runghc test.hs` avoids native linking and is a valid way to run this fixture
-while the Apple toolchain is being updated.
+A native build with `ghc -o` is currently not recommended on macOS SDKs that
+contain `arm64e.x1` entries. Older linkers report `tapi error: malformed file`
+even though GHC successfully compiles the source. Fix that environment issue
+by updating Xcode Command Line Tools, then verify the active tools with:
+
+```sh
+xcode-select -p
+xcrun --find ld
+```
 
 ## HTML / CSS / JS — `html/test.html`
 
