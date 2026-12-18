@@ -14,7 +14,12 @@ auto-completion, diagnostics, go-to-definition, and find-references.
 | C | `c/test.c` | compile, then run | C compiler (C17) |
 | C++ | `cpp/test.cpp` | compile, then run | C++ compiler (C++20) |
 | Erlang | `erlang/test.erl` | compile, then run | Erlang/OTP |
+| Dart | `dart/test.dart` | `dart run test.dart` | Dart SDK |
 | Go | `go/test.go` | `go run test.go` | Go toolchain |
+| Lua | `lua/test.lua` | `lua test.lua` | Lua 5.4+ |
+| POSIX Shell | `shell/test.sh` | `sh test.sh` | POSIX shell |
+| Bash | `shell/test.bash` | `bash test.bash` | Bash 4+ |
+| Zsh | `shell/test.zsh` | `zsh test.zsh` | Zsh 5+ |
 | HTML/CSS/JS | `html/test.html` | open in a browser | none (static file) |
 | Java | `java/Test.java` | compile, then run | JDK 21+ |
 | PHP | `php/test.php` | `php test.php` | PHP ≥ 8.1 |
@@ -47,6 +52,39 @@ matching, list comprehensions, processes, and message passing:
 cd erlang
 erlc test.erl
 erl -noshell -s test main -s init stop
+```
+
+## Shell — `shell/test.sh`, `shell/test.bash`, `shell/test.zsh`
+
+Three runnable shell tests cover POSIX shell, Bash, and Zsh syntax. They
+exercise functions, case matching, arrays, associative arrays, traps, process
+substitution, pipelines, parameter expansion, and shell-specific features:
+
+```sh
+cd shell
+sh test.sh
+bash test.bash
+zsh test.zsh
+```
+
+## Lua — `lua/test.lua`
+
+A Lua script covering tables, metatables, closures, coroutines, string
+patterns, assertions, and object-style method calls:
+
+```sh
+cd lua
+lua test.lua
+```
+
+## Dart — `dart/test.dart`
+
+A Dart program covering sealed classes, generics, records, extensions,
+pattern-matching switch expressions, and asynchronous futures:
+
+```sh
+cd dart
+dart run test.dart
 ```
 
 ## Java — `java/Test.java`
