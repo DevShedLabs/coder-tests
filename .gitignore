@@ -7,3 +7,5 @@ erlang/*.beam
 java/*.class
 assembly/*.o
 test.ignore
+*.dart_tool
+*build
